@@ -178,6 +178,26 @@ GitHub Actions runs on every push and PR:
 
 ---
 
+## Test Results
+
+The project is fully covered by automated tests to ensure data quality at every layer.
+
+### Unit Tests: **33/33 PASSED** ✅
+
+| Test Suite | Tests | Description |
+|-----------|-------|-------------|
+| `EventValidatorTests` | 13 | Validates types, required fields, and disallowed values |
+| `EventSpecLoadingTests` | 6 | Ensures JSON specs are correctly parsed from bundle |
+| `EventRecorderTests` | 6 | Verifies thread-safe event storage and JSON export |
+| `EventLoggerTests` | 5 | Tests the SDK pipeline (Validate -> Record) |
+| `BreakingChangeTests` | 3 | Proves that v2 spec changes correctly catch regressions |
+
+### UI Tests: **PASSED** ✅
+- Verifies the full E-Commerce flow: Product List -> Detail -> Checkout -> Payment Success.
+- Validates the exact sequence of 5 analytics events by inspecting the recorder export.
+
+---
+
 ## Configuration
 
 | Flag | Default | Description |
@@ -187,6 +207,14 @@ GitHub Actions runs on every push and PR:
 | `isUITesting` | `false` | Set via `-ui_testing` launch arg |
 | `shouldResetOnLaunch` | `false` | Set via `-reset_events_on_launch` |
 | `useMockNetwork` | `true` | Always mock in this demo |
+
+---
+
+## 👨‍💻 Author
+
+**Batuhan Küçükaydın**  
+Software Engineer | Computer Engineer | iOS Developer  
+📫 [LinkedIn](https://linkedin.com/in/batuhankucukaydin) • [GitHub](https://github.com/batukucukaydin) • [Medium](https://medium.com/@batukucukaydin)
 
 ---
 
