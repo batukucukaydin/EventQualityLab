@@ -1,61 +1,40 @@
-//
-//  ContentView.swift
-//  EventQualityLab
-//
-//  Created by Batuhan Kucukaydın on 15.02.2026.
-//
-
 import SwiftUI
-import SwiftData
 
+// MARK: - ContentView
+
+/// Root navigation view for the e-commerce flow.
+///
+/// Navigation flow:
+/// `Product List → Product Detail → Checkout → Success`
 struct ContentView: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query private var items: [Item]
+    @State private var navigationPath = NavigationPath()
+    @State private var checkoutProduct: Product?
 
     var body: some View {
-        NavigationSplitView {
-            List {
-                ForEach(items) { item in
-                    NavigationLink {
-                        Text("Item at \(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))")
-                    } label: {
-                        Text(item.timestamp, format: Date.FormatStyle(date: .numeric, time: .standard))
-                    }
+        NavigationStack(path: $navigationPath) {
+            ProductListView()
+                .navigationDestination(for: Product.self) { product in
+                    ProductDetailView(
+                        product: product,
+                        navigateToCheckout: $checkoutProduct
+                    )
                 }
-                .onDelete(perform: deleteItems)
-            }
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    EditButton()
+                .navigationDestination(for: CheckoutDestination.self) { dest in
+                    CheckoutView(product: dest.product)
                 }
-                ToolbarItem {
-                    Button(action: addItem) {
-                        Label("Add Item", systemImage: "plus")
-                    }
-                }
-            }
-        } detail: {
-            Text("Select an item")
         }
-    }
-
-    private func addItem() {
-        withAnimation {
-            let newItem = Item(timestamp: Date())
-            modelContext.insert(newItem)
-        }
-    }
-
-    private func deleteItems(offsets: IndexSet) {
-        withAnimation {
-            for index in offsets {
-                modelContext.delete(items[index])
+        .onChange(of: checkoutProduct) { _ in
+            if let product = checkoutProduct {
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) {
+                    navigationPath.append(CheckoutDestination(product: product))
+                    checkoutProduct = nil
+                }
             }
         }
     }
 }
 
-#Preview {
-    ContentView()
-        .modelContainer(for: Item.self, inMemory: true)
+/// Wrapper type for checkout navigation to distinguish from Product navigation.
+struct CheckoutDestination: Hashable {
+    let product: Product
 }

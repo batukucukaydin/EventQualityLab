@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "events": {
+    "product_list_viewed": {
+      "required": ["screen", "timestamp_ms"],
+      "optional": ["ab_variant"],
+      "types": { "screen": "string", "timestamp_ms": "int", "ab_variant": "string" },
+      "description": "Fired when the product listing screen is displayed"
+    },
+    "product_viewed": {
+      "required": ["product_id", "price", "currency", "timestamp_ms"],
+      "optional": ["category"],
+      "types": { "product_id": "string", "price": "double", "currency": "string", "timestamp_ms": "int", "category": "string" },
+      "allowed": { "currency": ["TRY", "USD", "EUR"] },
+      "description": "Fired when a user views a product detail page"
+    },
+    "add_to_cart": {
+      "required": ["product_id", "quantity", "timestamp_ms"],
+      "optional": [],
+      "types": { "product_id": "string", "quantity": "int", "timestamp_ms": "int" },
+      "description": "Fired when a user adds a product to cart"
+    },
+    "checkout_started": {
+      "required": ["cart_value", "currency", "timestamp_ms"],
+      "optional": ["items_count"],
+      "types": { "cart_value": "double", "currency": "string", "timestamp_ms": "int", "items_count": "int" },
+      "allowed": { "currency": ["TRY", "USD", "EUR"] },
+      "description": "Fired when the checkout screen is displayed"
+    },
+    "payment_succeeded": {
+      "required": ["order_id", "payment_method", "timestamp_ms"],
+      "optional": ["cart_value", "currency"],
+      "types": { "order_id": "string", "payment_method": "string", "timestamp_ms": "int", "cart_value": "double", "currency": "string" },
+      "allowed": { "payment_method": ["card", "apple_pay"] },
+      "description": "Fired when a mock payment completes successfully"
+    }
+  }
+}

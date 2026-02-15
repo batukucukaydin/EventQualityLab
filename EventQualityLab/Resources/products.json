@@ -1,0 +1,37 @@
+[
+    {
+        "id": "prod_001",
+        "name": "Wireless Headphones",
+        "price": 2999.99,
+        "currency": "TRY",
+        "category": "Electronics"
+    },
+    {
+        "id": "prod_002",
+        "name": "Running Shoes",
+        "price": 1499.99,
+        "currency": "TRY",
+        "category": "Sports"
+    },
+    {
+        "id": "prod_003",
+        "name": "Coffee Maker",
+        "price": 89.99,
+        "currency": "USD",
+        "category": "Home"
+    },
+    {
+        "id": "prod_004",
+        "name": "Leather Backpack",
+        "price": 59.99,
+        "currency": "EUR",
+        "category": "Accessories"
+    },
+    {
+        "id": "prod_005",
+        "name": "Smart Watch",
+        "price": 4599.00,
+        "currency": "TRY",
+        "category": "Electronics"
+    }
+]
